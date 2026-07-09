@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Suggest a Place — TravelBharat</title>
+<meta name="description" content="Know a hidden gem? Suggest a destination or attraction for the TravelBharat atlas." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<style>
+  .suggest-wrap { max-width: 640px; margin: 0 auto; padding: 40px 24px 90px; }
+  .suggest-wrap h1 { font-family: var(--font-display); font-size: 32px; font-weight: 600; color: var(--ink-night); margin: 0 0 8px; }
+  .suggest-wrap > p.lead { color: var(--muted); margin: 0 0 28px; max-width: 55ch; }
+  .s-panel { background: var(--ink-surface); border: 1px solid var(--line); border-radius: var(--radius-l); padding: 26px; }
+  .s-field { margin-bottom: 16px; }
+  .s-field label { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .s-field input, .s-field textarea, .s-field select {
+    width: 100%; font-family: var(--font-body); font-size: 14.5px; padding: 10px 12px;
+    border-radius: 6px; border: 1px solid var(--line-strong); background: #fff; color: var(--ink-night);
+  }
+  .s-field textarea { min-height: 90px; resize: vertical; }
+  .s-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .s-submit {
+    font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.03em; border-radius: 999px;
+    padding: 11px 22px; cursor: pointer; border: 1px solid var(--terracotta); background: var(--terracotta); color: #fff;
+  }
+  .s-submit:hover { transform: translateY(-1px); }
+  .s-note { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+  .s-success {
+    display: none; text-align: center; padding: 50px 20px;
+  }
+  .s-success .glyph { font-size: 34px; margin-bottom: 12px; }
+  .s-success h2 { font-family: var(--font-display); font-size: 22px; color: var(--ink-night); margin: 0 0 8px; }
+  .s-success p { color: var(--muted); margin: 0 0 20px; }
+  @media (max-width: 560px) { .s-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand notranslate">
+      <span class="brand-mark">IN</span>
+      <span class="brand-name">Travel<em>Bharat</em></span>
+    </a>
+    <div class="header-right">
+      <a href="index.html" class="back-nav-link" style="font-family: var(--font-mono); font-size: 12px; color: var(--muted); text-decoration:none;">← Back to map</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="suggest-wrap">
+    <h1>Suggest a place</h1>
+    <p class="lead">Found a place that deserves a spot in the atlas? Tell us about it — our team reviews every suggestion before it goes live.</p>
+
+    <div class="s-panel">
+      <form id="suggestForm">
+        <div class="s-row">
+          <div class="s-field">
+            <label for="stateSelect">Which state is it in?</label>
+            <select id="stateSelect"></select>
+          </div>
+          <div class="s-field" id="newStateField" style="display:none;">
+            <label for="newStateName">New state/UT name</label>
+            <input type="text" id="newStateName" placeholder="e.g. Ladakh" />
+          </div>
+          <div class="s-field">
+            <label for="categorySelect">Category</label>
+            <select id="categorySelect"></select>
+          </div>
+        </div>
+        <div class="s-field">
+          <label for="placeName">Place name</label>
+          <input type="text" id="placeName" required placeholder="e.g. Chapora Fort" />
+        </div>
+        <div class="s-field">
+          <label for="placeDescription">Why should it be included?</label>
+          <textarea id="placeDescription" required placeholder="What makes this place worth visiting?"></textarea>
+        </div>
+        <div class="s-row">
+          <div class="s-field">
+            <label for="imgUrl">Photo URL (optional)</label>
+            <input type="text" id="imgUrl" placeholder="https://… or images/place.jpg" />
+          </div>
+          <div class="s-field">
+            <label for="submitterName">Your name (optional)</label>
+            <input type="text" id="submitterName" placeholder="So we can credit you" />
+          </div>
+        </div>
+        <button type="submit" class="s-submit">Submit for review</button>
+        <p class="s-note">Suggestions are reviewed by a moderator before publishing — this keeps the atlas accurate and spam-free.</p>
+      </form>
+
+      <div class="s-success" id="successMsg">
+        <div class="glyph">✅</div>
+        <h2>Thanks — got it!</h2>
+        <p>Your suggestion is in the review queue. If it's approved, it'll appear on the map soon.</p>
+        <a href="index.html" class="s-submit" style="text-decoration:none; display:inline-block;">Back to the map</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="suggest.js"></script>
+</body>
+</html>

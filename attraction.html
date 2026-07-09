@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Attraction — TravelBharat</title>
+<meta name="description" content="Full details of an attraction featured on TravelBharat, India's interactive travel atlas." />
+
+<!-- Open Graph / social sharing preview.
+     NOTE: this is a single static template shared by all 360+ attractions, and WhatsApp/Twitter's
+     link-preview crawlers do not run JavaScript — they only read these tags as sent in the raw HTML.
+     So every attraction link will show this same generic TravelBharat card, not the specific
+     attraction's own name/photo. Getting a unique preview per attraction needs either a small
+     serverless function that injects per-URL tags, or pre-building a static HTML file per attraction —
+     both bigger changes than a client-side edit. Flagging so this isn't a surprise later. -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="TravelBharat" />
+<meta property="og:title" content="TravelBharat — Explore India, State by State" />
+<meta property="og:description" content="Full details of an attraction featured on TravelBharat, India's interactive travel atlas." />
+<meta property="og:url" content="https://travelbharat.example.com/attraction.html" />
+<meta property="og:image" content="https://travelbharat.example.com/images/og-banner.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="TravelBharat — an interactive atlas of India" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="TravelBharat — Explore India, State by State" />
+<meta name="twitter:description" content="Full details of an attraction featured on TravelBharat, India's interactive travel atlas." />
+<meta name="twitter:image" content="https://travelbharat.example.com/images/og-banner.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<style>
+  /* Page-specific layout — reuses the site's design tokens from styles.css */
+  .attr-page-wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 28px 24px 80px;
+  }
+  .breadcrumb {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .breadcrumb a { color: var(--terracotta); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb span.sep { color: var(--muted); opacity: 0.6; }
+
+  .attr-hero {
+    position: relative;
+    height: 58vh;
+    min-height: 380px;
+    max-height: 620px;
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--hero-color, #16294A), var(--ink-night));
+    margin-bottom: 20px;
+  }
+  .attr-hero img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .attr-hero-caption {
+    display: flex; flex-direction: column;
+    padding: 4px 2px 28px;
+    margin-bottom: 8px;
+  }
+  .attr-hero-tag {
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    background: rgba(193,68,60,0.85);
+    border-radius: 999px;
+    padding: 5px 14px;
+    margin-bottom: 12px;
+  }
+  .attr-hero-caption h1 {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.05;
+    margin: 0 0 8px;
+    color: var(--ink-night);
+  }
+  .attr-hero-loc {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .attr-hero-loc-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .attr-hero-loc-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  @media (max-width: 560px) {
+    .attr-hero-loc-row { align-items: flex-start; }
+    .attr-hero-loc-group { gap: 10px; }
+  }
+  .attr-directions-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: #fff;
+    background: var(--terracotta);
+    border-radius: 999px;
+    padding: 7px 16px;
+    text-decoration: none;
+    transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease), background 0.16s var(--ease);
+    box-shadow: 0 4px 12px rgba(193,68,60,0.25);
+  }
+  .attr-directions-btn svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+  .attr-directions-btn:hover {
+    background: var(--terracotta-soft, #9C2F26);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(193,68,60,0.35);
+  }
+
+  .attr-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+    margin-bottom: 40px;
+  }
+  .gallery-item {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+  .gallery-item.rev {
+    flex-direction: row-reverse;
+  }
+  .gallery-item img {
+    width: 52%;
+    flex-shrink: 0;
+    height: 360px;
+    object-fit: cover;
+    border-radius: var(--radius-m);
+    cursor: pointer;
+    transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.14);
+  }
+  .gallery-item img:hover {
+    transform: translateY(-3px) scale(1.015);
+    box-shadow: 0 14px 32px rgba(0,0,0,0.22);
+  }
+  .gallery-item-text {
+    flex: 1;
+    min-width: 0;
+  }
+  .gi-index {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--terracotta);
+    background: rgba(193,68,60,0.09);
+    border: 1px solid rgba(193,68,60,0.25);
+    border-radius: 999px;
+    padding: 3px 11px;
+    margin-bottom: 10px;
+  }
+  .gallery-item-text p {
+    font-size: 16px;
+    line-height: 1.65;
+    color: #3c4a63;
+    margin: 0;
+  }
+  @media (max-width: 640px) {
+    .gallery-item,
+    .gallery-item.rev {
+      flex-direction: column;
+      gap: 14px;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 280px;
+    }
+  }
+  .gallery-lightbox-overlay {
+    position: fixed; inset: 0;
+    background: rgba(8,14,30,0.88);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 999;
+    padding: 24px;
+  }
+  .gallery-lightbox-overlay img {
+    max-width: 92vw; max-height: 88vh;
+    border-radius: var(--radius-m);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .gallery-lightbox-close {
+    position: absolute; top: 20px; right: 24px;
+    background: rgba(255,255,255,0.12);
+    border: none; color: #fff;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+  }
+  .attr-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+
+  .attr-lead {
+    font-family: var(--font-body);
+    font-size: 20px;
+    line-height: 1.75;
+    color: var(--ink-night);
+    margin: 0 0 32px;
+    max-width: 70ch;
+    overflow: hidden; /* clears the floated drop-cap so margin-bottom isn't collapsed */
+  }
+  .attr-lead::first-letter {
+    font-family: var(--font-display);
+    font-size: 54px;
+    font-weight: 600;
+    color: var(--terracotta);
+    float: left;
+    line-height: 0.82;
+    padding-right: 8px;
+    margin-top: 4px;
+  }
+  .attr-expect {
+    font-size: 16.5px;
+    line-height: 1.8;
+    color: #3c4a63;
+    max-width: 70ch;
+    margin: 0;
+  }
+  .why-visit-card {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: linear-gradient(135deg, rgba(224,165,38,0.14), rgba(224,165,38,0.03));
+    border: 1px solid rgba(224,165,38,0.32);
+    border-radius: var(--radius-m);
+    padding: 18px 20px;
+    margin: 30px 0 40px;
+    max-width: 70ch;
+  }
+  .why-visit-card .wv-icon { font-size: 24px; flex-shrink: 0; line-height: 1.4; }
+  .why-visit-card p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #6b5518;
+    font-weight: 500;
+  }
+
+  .attr-story {
+    max-width: 70ch;
+    background: #FBF6EC;
+    border: 1px solid rgba(22,41,74,0.1);
+    border-left: 3px solid var(--terracotta);
+    border-radius: var(--radius-m);
+    padding: 22px 24px;
+  }
+  .attr-story h3 { margin-bottom: 12px; }
+  .attr-story-text {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: #3c4a63;
+  }
+
+  .attr-good-to-know {
+    margin-top: 6px;
+  }
+
+  .itinerary-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    text-decoration: none;
+    color: var(--ink-night);
+  }
+  .itinerary-badge {
+    background: var(--terracotta);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 1px 7px;
+    min-width: 18px;
+    text-align: center;
+    display: inline-block;
+  }
+  .attr-itinerary-btn.is-added {
+    background: var(--terracotta) !important;
+    color: #fff !important;
+  }
+
+  .related-section { margin-top: 6px; }
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+  }
+  .related-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    background: #FBF6EC;
+    border: 1px solid rgba(22,41,74,0.1);
+    transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease);
+  }
+  .related-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.15);
+  }
+  .related-card img,
+  .related-card-noimg {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    display: block;
+  }
+  .related-card-noimg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    background: linear-gradient(135deg, rgba(22,41,74,0.08), rgba(193,68,60,0.08));
+  }
+  .related-card-body {
+    padding: 10px 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .related-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+  }
+  .related-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink-night);
+    line-height: 1.3;
+  }
+  @media (max-width: 560px) {
+    .related-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+  }
+
+  .back-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+  }
+
+  .attr-not-found {
+    text-align: center;
+    padding: 100px 20px;
+  }
+  .attr-not-found h2 { font-family: var(--font-display); font-size: 26px; margin-bottom: 10px; }
+  .attr-not-found p { color: var(--muted); margin-bottom: 22px; }
+
+  @media (max-width: 560px) {
+    .attr-hero h1 { font-size: 28px; }
+    .attr-hero { height: 38vh; min-height: 240px; }
+    .attr-page-wrap { padding: 20px 16px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand notranslate">
+      <span class="brand-mark">IN</span>
+      <span class="brand-name">Travel<em>Bharat</em></span>
+    </a>
+    <div class="header-right">
+      <div style="font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 0.08em;">
+        28 STATES &middot; 8 UNION TERRITORIES
+      </div>
+      <a href="suggest.html" class="notranslate" title="Suggest a place" style="font-family: var(--font-mono); font-size: 11px; color: var(--muted); text-decoration: none; letter-spacing: 0.03em;">
+        + Suggest
+      </a>
+      <a href="itinerary.html" class="itinerary-link notranslate" title="Your trip itinerary">
+        🧳 <span class="itinerary-badge" id="headerItineraryBadge">0</span>
+      </a>
+      <div id="google_translate_element" class="notranslate" style="display:none;"></div>
+      <select id="langPicker" class="lang-switcher notranslate" aria-label="Choose language">
+        <option value="en">English</option>
+        <option value="hi">हिंदी</option>
+        <option value="mr">मराठी</option>
+        <option value="bn">বাংলা</option>
+        <option value="ta">தமிழ்</option>
+        <option value="te">తెలుగు</option>
+        <option value="gu">ગુજરાતી</option>
+        <option value="kn">ಕನ್ನಡ</option>
+        <option value="ml">മലയാളം</option>
+        <option value="pa">ਪੰਜਾਬੀ</option>
+        <option value="or">ଓଡ଼ିଆ</option>
+        <option value="as">অসমীয়া</option>
+        <option value="ur">اردو</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+        <option value="de">Deutsch</option>
+        <option value="zh-CN">中文</option>
+        <option value="ja">日本語</option>
+        <option value="ru">Русский</option>
+        <option value="ar">العربية</option>
+        <option value="pt">Português</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="attr-page-wrap" id="attrPageWrap">
+    <!-- injected by JS -->
+  </div>
+</main>
+
+<script src="data-loader.js"></script>
+<script src="itinerary.js"></script>
+<script>
+  function renderNotFound() {
+    document.getElementById('attrPageWrap').innerHTML = `
+      <div class="attr-not-found">
+        <h2>We couldn't find that attraction</h2>
+        <p>The link might be broken, or the attraction may have moved.</p>
+        <a href="index.html" class="detail-close">← Back to the map</a>
+      </div>
+    `;
+  }
+
+  function renderAttraction() {
+    const params = new URLSearchParams(window.location.search);
+    const stateId = params.get('state');
+    const idx = parseInt(params.get('i'), 10);
+
+    const state = STATE_DATA[stateId];
+    if (!state || !Array.isArray(state.attractions) || isNaN(idx) || !state.attractions[idx]) {
+      renderNotFound();
+      return;
+    }
+
+    const attraction = state.attractions[idx];
+    document.title = `${attraction.name} — ${state.name} | TravelBharat`;
+
+    const heroImg = attraction.img || state.heroImg || '';
+    const langs = (state.language || []).join(', ');
+
+    // Extra photos for this attraction. Add a "gallery" array to any
+    // attraction object in data.js — each entry can be a plain image path,
+    // or an { img, caption } object to show info beside the photo:
+    //   "gallery": [
+    //     { "img": "images/dal1.avif", "caption": "Sunrise shikara ride across the lake." },
+    //     "images/dal2.jpg"   // plain paths still work, just without a caption
+    //   ]
+    // Any number of entries (0, 1, 2, 5...) renders fine, alternating sides.
+    const galleryItems = (Array.isArray(attraction.gallery) ? attraction.gallery : [])
+      .filter(Boolean)
+      .map(entry => typeof entry === 'string' ? { img: entry, caption: '' } : entry)
+      .filter(entry => entry.img);
+
+    const galleryHtml = galleryItems.length ? `
+      <div class="attr-gallery">
+        ${galleryItems.map((item, i) => `
+          <div class="gallery-item${i % 2 === 1 ? ' rev' : ''}">
+            <img src="${item.img}" alt="${item.caption || attraction.name}" loading="lazy">
+            <div class="gallery-item-text">
+              <span class="gi-index">${String(i + 1).padStart(2, '0')}</span>
+              ${item.caption ? `<p>${item.caption}</p>` : ''}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    ` : '';
+
+    // Break the description into readable sections instead of one flat block:
+    // first sentence as an intro "lead", the middle as "What to expect", and
+    // the closing sentence pulled out as a highlighted "Why visit" note.
+    const sentences = (attraction.description || '')
+      .split(/(?<=[.!?])\s+/)
+      .map(s => s.trim())
+      .filter(Boolean);
+
+    const lead = sentences[0] || '';
+    const closing = sentences.length > 1 ? sentences[sentences.length - 1] : '';
+    const middle = sentences.length > 2 ? sentences.slice(1, -1).join(' ') : '';
+
+    // Related attractions: other attractions from the same state, shuffled,
+    // capped at 4 so the section stays tidy on smaller screens.
+    const relatedPool = state.attractions
+      .map((a, i) => ({ ...a, i }))
+      .filter(a => a.i !== idx);
+    for (let i = relatedPool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [relatedPool[i], relatedPool[j]] = [relatedPool[j], relatedPool[i]];
+    }
+    const related = relatedPool.slice(0, 4);
+
+    const relatedHtml = related.length ? `
+      <div class="detail-section related-section">
+        <h3>You might also like</h3>
+        <div class="related-grid">
+          ${related.map(a => `
+            <a class="related-card" href="attraction.html?state=${encodeURIComponent(stateId)}&i=${a.i}">
+              ${a.img ? `<img src="${a.img}" alt="${a.name}" loading="lazy">` : `<div class="related-card-noimg">🗺️</div>`}
+              <div class="related-card-body">
+                ${a.category ? `<span class="related-tag">${a.categoryIcon || ''} ${a.category}</span>` : ''}
+                <span class="related-name">${a.name}</span>
+              </div>
+            </a>
+          `).join('')}
+        </div>
+      </div>
+    ` : '';
+
+    document.getElementById('attrPageWrap').innerHTML = `
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="index.html?state=${encodeURIComponent(stateId)}">${state.name}</a>
+        <span class="sep">/</span>
+        <span>${attraction.name}</span>
+      </nav>
+
+      <div class="attr-hero" style="--hero-color:${state.heroColor || '#16294A'}">
+        ${heroImg ? `<img src="${heroImg}" alt="${attraction.name}">` : ''}
+      </div>
+      <div class="attr-hero-caption">
+        ${attraction.category ? `<span class="attr-hero-tag">${attraction.categoryIcon || ''} ${attraction.category}</span>` : ''}
+        <h1>${attraction.name}</h1>
+        <div class="attr-hero-loc-row">
+          <div class="attr-hero-loc-group">
+            <div class="attr-hero-loc">📍 ${state.name}, ${state.region} India</div>
+            <a class="attr-directions-btn" target="_blank" rel="noopener"
+               href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(attraction.name + ', ' + state.name + ', India')}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Get Directions
+            </a>
+          </div>
+          <button class="attr-directions-btn attr-itinerary-btn" id="attrItineraryBtn" style="background:transparent;color:var(--terracotta);border:1px solid var(--terracotta);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-3V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zM9 5h6v2H9z"/></svg>
+            <span data-itinerary-label>Add to Trip</span>
+          </button>
+        </div>
+      </div>
+
+      ${galleryHtml}
+
+      <div class="detail-section attr-good-to-know">
+        <h3>Good to know</h3>
+        <div class="attr-meta-grid">
+          <div class="meta-item"><span class="k">State</span><span class="v">${state.name}</span></div>
+          <div class="meta-item"><span class="k">Region</span><span class="v">${state.region} India</span></div>
+          ${attraction.category ? `<div class="meta-item"><span class="k">Category</span><span class="v">${attraction.categoryIcon || ''} ${attraction.category}</span></div>` : ''}
+          ${attraction.entryFee ? `<div class="meta-item"><span class="k">Entry fee</span><span class="v">${attraction.entryFee}</span></div>` : ''}
+          ${attraction.timings ? `<div class="meta-item"><span class="k">Timings</span><span class="v">${attraction.timings}</span></div>` : ''}
+          ${state.bestTime ? `<div class="meta-item"><span class="k">Best time to visit</span><span class="v">${state.bestTime.months}</span></div>` : ''}
+          ${langs ? `<div class="meta-item"><span class="k">Local language</span><span class="v">${langs}</span></div>` : ''}
+        </div>
+      </div>
+
+      <p class="attr-lead">${lead}</p>
+
+      ${middle ? `
+        <div class="detail-section">
+          <h3>What to expect</h3>
+          <p class="attr-expect">${middle}</p>
+        </div>
+      ` : ''}
+
+      ${closing ? `
+        <div class="why-visit-card">
+          <span class="wv-icon">✨</span>
+          <p>${closing}</p>
+        </div>
+      ` : ''}
+
+      ${attraction.story ? `
+        <div class="detail-section attr-story">
+          <h3>History &amp; Origins</h3>
+          <p class="attr-story-text">${attraction.story}</p>
+        </div>
+      ` : ''}
+
+      ${relatedHtml}
+
+      <div class="back-row">
+        <a href="index.html?state=${encodeURIComponent(stateId)}" class="detail-close">← Back to ${state.name}</a>
+        <a href="index.html" class="detail-close" style="background:transparent;color:var(--terracotta);border:1px solid var(--terracotta);">All states</a>
+      </div>
+    `;
+
+    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+
+    wireItineraryButton(document.getElementById('attrItineraryBtn'), {
+      key: 'attr:' + stateId + ':' + idx,
+      type: 'attraction',
+      stateId: stateId,
+      stateName: state.name,
+      attractionIdx: idx,
+      attractionName: attraction.name,
+      category: attraction.category || '',
+      img: heroImg,
+    });
+
+    document.querySelectorAll('.gallery-item img').forEach(img => {
+      img.addEventListener('click', () => {
+        const overlay = document.createElement('div');
+        overlay.className = 'gallery-lightbox-overlay';
+        overlay.innerHTML = `
+          <button class="gallery-lightbox-close" aria-label="Close">✕</button>
+          <img src="${img.src}" alt="${img.alt}">
+        `;
+        document.body.appendChild(overlay);
+        const close = () => overlay.remove();
+        overlay.querySelector('.gallery-lightbox-close').addEventListener('click', close);
+        overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+        document.addEventListener('keydown', function esc(e) {
+          if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc); }
+        });
+      });
+    });
+  }
+
+  window.STATE_DATA_READY.then(renderAttraction);
+</script>
+
+<script type="text/javascript">
+  // ---- Robust Google Translate integration (cookie-based, avoids flaky native widget) ----
+  function getCookie(name) {
+    const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+    return match ? decodeURIComponent(match[2]) : null;
+  }
+
+  function setLanguageCookie(lang) {
+    const host = window.location.hostname || '';
+    const value = lang === 'en' ? '' : ('/en/' + lang);
+    document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
+    document.cookie = 'googtrans=; path=/; domain=' + host + '; expires=Thu, 01 Jan 1970 00:00:00 UTC';
+    if (value) {
+      document.cookie = 'googtrans=' + value + '; path=/;';
+      document.cookie = 'googtrans=' + value + '; path=/; domain=' + host + ';';
+    }
+  }
+
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement(
+      { pageLanguage: 'en', autoDisplay: false },
+      'google_translate_element'
+    );
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const picker = document.getElementById('langPicker');
+    if (!picker) return;
+
+    const current = getCookie('googtrans');
+    if (current) {
+      const parts = current.split('/').filter(Boolean);
+      const lang = parts[1];
+      if (lang) picker.value = lang;
+    }
+
+    picker.addEventListener('change', function () {
+      setLanguageCookie(this.value);
+      window.location.reload();
+    });
+  });
+</script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>

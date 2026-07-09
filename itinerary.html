@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Trip — TravelBharat</title>
+<meta name="description" content="Your saved TravelBharat itinerary — states and attractions you've added to your trip." />
+
+<!-- Open Graph / social sharing preview -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="TravelBharat" />
+<meta property="og:title" content="My Trip — TravelBharat" />
+<meta property="og:description" content="A trip itinerary planned with TravelBharat, India's interactive travel atlas." />
+<meta property="og:url" content="https://travelbharat.example.com/itinerary.html" />
+<meta property="og:image" content="https://travelbharat.example.com/images/og-banner.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="TravelBharat — an interactive atlas of India" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="My Trip — TravelBharat" />
+<meta name="twitter:description" content="A trip itinerary planned with TravelBharat, India's interactive travel atlas." />
+<meta name="twitter:image" content="https://travelbharat.example.com/images/og-banner.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<style>
+  .trip-wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 28px 24px 80px;
+  }
+  .trip-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .trip-header h1 {
+    font-family: var(--font-display);
+    font-size: 34px;
+    font-weight: 600;
+    margin: 0 0 6px;
+    color: var(--ink-night);
+  }
+  .trip-header p {
+    font-family: var(--font-body);
+    color: var(--muted);
+    margin: 0;
+    max-width: 55ch;
+  }
+  .trip-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .trip-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    letter-spacing: 0.03em;
+    border-radius: 999px;
+    padding: 9px 18px;
+    cursor: pointer;
+    border: 1px solid var(--terracotta);
+    background: var(--terracotta);
+    color: #fff;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .trip-btn.secondary {
+    background: transparent;
+    color: var(--terracotta);
+  }
+  .trip-btn:hover { transform: translateY(-1px); }
+  .trip-btn svg { width: 15px; height: 15px; }
+
+  .import-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: linear-gradient(135deg, rgba(224,165,38,0.16), rgba(224,165,38,0.04));
+    border: 1px solid rgba(224,165,38,0.35);
+    border-radius: var(--radius-m);
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    font-family: var(--font-body);
+    font-size: 14.5px;
+  }
+
+  .trip-empty {
+    text-align: center;
+    padding: 90px 20px;
+  }
+  .trip-empty h2 { font-family: var(--font-display); font-size: 24px; margin-bottom: 10px; color: var(--ink-night); }
+  .trip-empty p { color: var(--muted); margin-bottom: 20px; }
+
+  .trip-group {
+    margin-bottom: 34px;
+    border: 1px solid rgba(22,41,74,0.1);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+  }
+  .trip-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, var(--group-color, #16294A), var(--ink-night));
+    color: #fff;
+  }
+  .trip-group-head h2 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+  }
+  .trip-group-head .region-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .trip-items {
+    display: flex;
+    flex-direction: column;
+  }
+  .trip-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 18px;
+    border-top: 1px solid rgba(22,41,74,0.08);
+  }
+  .trip-item:first-child { border-top: none; }
+  .trip-item img,
+  .trip-item .noimg {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(22,41,74,0.08), rgba(193,68,60,0.08));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+  .trip-item-body { flex: 1; min-width: 0; }
+  .trip-item-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 15.5px;
+    color: var(--ink-night);
+  }
+  .trip-item-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    margin-top: 2px;
+  }
+  .trip-item-remove {
+    background: transparent;
+    border: 1px solid rgba(193,68,60,0.4);
+    color: var(--terracotta);
+    border-radius: 999px;
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .trip-item-remove:hover { background: rgba(193,68,60,0.08); }
+
+  .back-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--terracotta);
+    text-decoration: none;
+  }
+
+  @media print {
+    .site-header, .trip-actions, .trip-item-remove, .import-banner, .back-link { display: none !important; }
+    body { background: #fff; }
+    .trip-group { break-inside: avoid; border-color: #ccc; }
+    .trip-group-head { background: #eee !important; color: #111 !important; }
+  }
+
+  @media (max-width: 560px) {
+    .trip-header h1 { font-size: 26px; }
+    .trip-wrap { padding: 20px 16px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand notranslate">
+      <span class="brand-mark">IN</span>
+      <span class="brand-name">Travel<em>Bharat</em></span>
+    </a>
+    <div class="header-right">
+      <div style="font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 0.08em;">
+        28 STATES &middot; 8 UNION TERRITORIES
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="trip-wrap" id="tripWrap">
+    <!-- injected by JS -->
+  </div>
+</main>
+
+<script src="data-loader.js"></script>
+<script src="itinerary.js"></script>
+<script>
+  const CATEGORY_ICON_FALLBACK = '📍';
+
+  function groupByState(list) {
+    const groups = {};
+    list.forEach(item => {
+      if (!groups[item.stateId]) groups[item.stateId] = [];
+      groups[item.stateId].push(item);
+    });
+    return groups;
+  }
+
+  function itemRowHtml(item) {
+    const isState = item.type === 'state';
+    const label = isState ? (item.stateName + ' — whole state') : item.attractionName;
+    const meta = isState ? 'Full state visit' : (item.category || 'Attraction');
+    const fallbackIcon = isState ? '🗺️' : CATEGORY_ICON_FALLBACK;
+    const thumb = item.img
+      ? `<img src="${item.img}" alt="${label}" loading="lazy" data-fallback-icon="${fallbackIcon}">`
+      : `<div class="noimg">${fallbackIcon}</div>`;
+    return `
+      <div class="trip-item" data-key="${item.key}">
+        ${thumb}
+        <div class="trip-item-body">
+          <div class="trip-item-name">${label}</div>
+          <div class="trip-item-meta">${meta}</div>
+        </div>
+        <button class="trip-item-remove" data-remove="${item.key}" title="Remove from trip" aria-label="Remove ${label}">×</button>
+      </div>
+    `;
+  }
+
+  function wireImageFallbacks() {
+    document.querySelectorAll('.trip-item img[data-fallback-icon]').forEach(img => {
+      img.addEventListener('error', () => {
+        const div = document.createElement('div');
+        div.className = 'noimg';
+        div.textContent = img.dataset.fallbackIcon || '📍';
+        img.replaceWith(div);
+      }, { once: true });
+    });
+  }
+
+  function render() {
+    const wrap = document.getElementById('tripWrap');
+    const list = getItinerary();
+
+    const params = new URLSearchParams(window.location.search);
+    const sharedParam = params.get('data');
+    let importBannerHtml = '';
+    if (sharedParam) {
+      const shared = decodeItineraryParam(sharedParam);
+      if (shared && shared.length) {
+        importBannerHtml = `
+          <div class="import-banner" id="importBanner">
+            <span>📥 This link contains a shared trip with ${shared.length} item${shared.length === 1 ? '' : 's'}. Add it to your saved trip?</span>
+            <div style="display:flex; gap:8px;">
+              <button class="trip-btn" id="importAcceptBtn">Import</button>
+              <button class="trip-btn secondary" id="importDismissBtn">Ignore</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    if (!list.length) {
+      wrap.innerHTML = `
+        ${importBannerHtml}
+        <div class="trip-header">
+          <div>
+            <h1>Your Trip</h1>
+            <p>Nothing saved yet. Browse the map and tap "Add to Trip" on any state or attraction.</p>
+          </div>
+        </div>
+        <div class="trip-empty">
+          <h2>Your itinerary is empty</h2>
+          <p>Explore India and start building your trip, one stamp at a time.</p>
+          <a href="index.html" class="trip-btn">Explore the map</a>
+        </div>
+      `;
+      wireImportBanner();
+      return;
+    }
+
+    const groups = groupByState(list);
+    const stateIds = Object.keys(groups).sort((a, b) => {
+      const nameA = groups[a][0].stateName || a;
+      const nameB = groups[b][0].stateName || b;
+      return nameA.localeCompare(nameB);
+    });
+
+    const groupsHtml = stateIds.map(stateId => {
+      const items = groups[stateId];
+      const first = items[0];
+      const region = first.stateRegion || (STATE_DATA[stateId] && STATE_DATA[stateId].region) || '';
+      const heroColor = first.heroColor || (STATE_DATA[stateId] && STATE_DATA[stateId].heroColor) || '#16294A';
+      return `
+        <div class="trip-group" style="--group-color:${heroColor}">
+          <div class="trip-group-head">
+            <h2>${first.stateName}</h2>
+            ${region ? `<span class="region-tag">${region} India</span>` : ''}
+          </div>
+          <div class="trip-items">
+            ${items.map(itemRowHtml).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    wrap.innerHTML = `
+      ${importBannerHtml}
+      <div class="trip-header">
+        <div>
+          <h1>Your Trip</h1>
+          <p>${list.length} item${list.length === 1 ? '' : 's'} saved across ${stateIds.length} state${stateIds.length === 1 ? '' : 's'}. Print it for the road, or share the link with travel buddies.</p>
+        </div>
+        <div class="trip-actions">
+          <button class="trip-btn" id="printBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Print
+          </button>
+          <button class="trip-btn" id="shareBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            Share
+          </button>
+          <button class="trip-btn secondary" id="clearBtn">Clear trip</button>
+        </div>
+      </div>
+      ${groupsHtml}
+      <a href="index.html" class="back-link">← Keep exploring the map</a>
+    `;
+
+    wrap.querySelectorAll('[data-remove]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        removeFromItinerary(btn.dataset.remove);
+        render();
+      });
+    });
+
+    document.getElementById('printBtn')?.addEventListener('click', () => window.print());
+
+    document.getElementById('shareBtn')?.addEventListener('click', async () => {
+      const shareBtn = document.getElementById('shareBtn');
+      const encoded = encodeItineraryForShare(list);
+      const url = `${window.location.origin}${window.location.pathname}?data=${encoded}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        const original = shareBtn.innerHTML;
+        shareBtn.innerHTML = '✓ Link copied';
+        setTimeout(() => { shareBtn.innerHTML = original; }, 2000);
+      } catch {
+        prompt('Copy this link to share your trip:', url);
+      }
+    });
+
+    document.getElementById('clearBtn')?.addEventListener('click', () => {
+      if (confirm('Remove everything from your saved trip? This can\'t be undone.')) {
+        clearItinerary();
+        render();
+      }
+    });
+
+    wireImportBanner();
+    wireImageFallbacks();
+  }
+
+  function wireImportBanner() {
+    const acceptBtn = document.getElementById('importAcceptBtn');
+    const dismissBtn = document.getElementById('importDismissBtn');
+    if (acceptBtn) {
+      acceptBtn.addEventListener('click', () => {
+        const params = new URLSearchParams(window.location.search);
+        const shared = decodeItineraryParam(params.get('data'));
+        if (shared) {
+          const current = getItinerary();
+          const merged = [...current];
+          shared.forEach(item => {
+            if (!merged.some(i => i.key === item.key)) merged.push(item);
+          });
+          saveItinerary(merged);
+        }
+        window.location.href = 'itinerary.html';
+      });
+    }
+    if (dismissBtn) {
+      dismissBtn.addEventListener('click', () => {
+        window.location.href = 'itinerary.html';
+      });
+    }
+  }
+
+  render();
+</script>
+
+</body>
+</html>

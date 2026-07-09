@@ -1,0 +1,204 @@
+{
+  "rj": {
+    "id": "rj", "name": "Rajasthan", "capital": "Jaipur", "region": "North",
+    "language": ["Hindi", "Rajasthani"],
+    "heroImg": "https://source.unsplash.com/featured/1200x600/?rajasthan,fort,india",
+    "heroColor": "#C1443C",
+    "description": "The Land of Kings — golden deserts, hilltop forts and palaces that turn pink at sunset. India's largest state by area, built on the trade routes of the Thar.",
+    "attractions": [
+      { "name": "Amber Fort", "description": "A honeycomb of mirrored halls and ramparts overlooking Maota Lake, near Jaipur.", "img": "https://source.unsplash.com/featured/600x400/?amber-fort,jaipur,rajasthan" },
+      { "name": "Mehrangarh Fort", "description": "One of India's largest forts, towering 400 feet above Jodhpur's blue old city.", "img": "https://source.unsplash.com/featured/600x400/?mehrangarh,jodhpur,fort" },
+      { "name": "Lake Pichola", "description": "Udaipur's centrepiece lake, ringed by marble palaces and ghats.", "img": "https://source.unsplash.com/featured/600x400/?udaipur,lake,palace" },
+      { "name": "Thar Desert, Jaisalmer", "description": "Golden dunes, camel safaris, and the sandstone Jaisalmer Fort rising from the sand.", "img": "https://source.unsplash.com/featured/600x400/?thar,desert,jaisalmer,dunes" }
+    ],
+    "food": ["Dal Baati Churma", "Gatte ki Sabzi", "Ghewar"],
+    "festivals": ["Pushkar Camel Fair", "Teej", "Gangaur"]
+  },
+  "kl": {
+    "id": "kl", "name": "Kerala", "capital": "Thiruvananthapuram", "region": "South",
+    "language": ["Malayalam"],
+    "heroImg": "https://source.unsplash.com/featured/1200x600/?kerala,backwaters,india",
+    "heroColor": "#2E7D32",
+    "description": "God's Own Country — a green ribbon of backwaters, tea hills and coastline along the Arabian Sea, threaded by houseboats and monsoon rain.",
+    "attractions": [
+      { "name": "Alleppey Backwaters", "description": "A network of canals and lagoons toured by traditional kettuvallam houseboats.", "img": "https://source.unsplash.com/featured/600x400/?alleppey,backwaters,houseboat,kerala" },
+      { "name": "Munnar Tea Hills", "description": "Mist-covered hills carpeted in tea plantations at over 1,600 metres.", "img": "https://source.unsplash.com/featured/600x400/?munnar,tea,plantation,hills" },
+      { "name": "Fort Kochi", "description": "A coastal old town of Chinese fishing nets, colonial streets and spice warehouses.", "img": "https://source.unsplash.com/featured/600x400/?kochi,fishing-nets,kerala,coast" },
+      { "name": "Periyar Wildlife Sanctuary", "description": "A forest reserve around Periyar Lake, home to elephants and tigers.", "img": "https://source.unsplash.com/featured/600x400/?periyar,elephant,jungle,kerala" }
+    ],
+    "food": ["Appam with Stew", "Sadya", "Karimeen Fry"],
+    "festivals": ["Onam", "Thrissur Pooram", "Vishu"]
+  },
+  "tn": {
+    "id": "tn", "name": "Tamil Nadu", "capital": "Chennai", "region": "South",
+    "language": ["Tamil"],
+    "heroImg": "https://source.unsplash.com/featured/1200x600/?tamil-temple,gopuram,india",
+    "heroColor": "#E65100",
+    "description": "Home to towering Dravidian temple gopurams, classical Bharatanatyam, and a coastline of ancient port towns dating back two millennia.",
+    "attractions": [
+      { "name": "Meenakshi Amman Temple", "description": "A vast temple complex in Madurai with 14 sculpture-covered gopurams.", "img": "https://source.unsplash.com/featured/600x400/?meenakshi,madurai,temple,india" },
+      { "name": "Brihadeeswarar Temple", "description": "A UNESCO-listed Chola-era temple in Thanjavur, over 1,000 years old.", "img": "https://source.unsplash.com/featured/600x400/?thanjavur,brihadeeswara,temple,chola" },
+      { "name": "Mahabalipuram Shore Temple", "description": "7th-century rock-cut temples and monuments beside the Bay of Bengal.", "img": "https://source.unsplash.com/featured/600x400/?mahabalipuram,shore-temple,india" },
+      { "name": "Ooty Hill Station", "description": "A colonial-era hill town in the Nilgiris, reached by a heritage mountain railway.", "img": "https://source.unsplash.com/featured/600x400/?ooty,nilgiris,hills,india" }
+    ],
+    "food": ["Dosa & Sambar", "Chettinad Chicken", "Filter Coffee"],
+    "festivals": ["Pongal", "Tamil New Year", "Natyanjali Dance Festival"]
+  },
+  "up": {
+    "id": "up", "name": "Uttar Pradesh", "capital": "Lucknow", "region": "North",
+    "language": ["Hindi", "Urdu"],
+    "heroImg": "https://source.unsplash.com/featured/1200x600/?taj-mahal,agra,india",
+    "heroColor": "#4A148C",
+    "description": "India's most populous state, anchored by the Ganges plains, the marble dome of the Taj Mahal, and the ghats of Varanasi.",
+    "attractions": [
+      { "name": "Taj Mahal", "description": "Shah Jahan's white marble mausoleum on the Yamuna in Agra.", "img": "https://source.unsplash.com/featured/600x400/?taj-mahal,agra,india" },
+      { "name": "Varanasi Ghats", "description": "Ancient riverside steps along the Ganges, the heart of Hindu pilgrimage.", "img": "https://source.unsplash.com/featured/600x400/?varanasi,ghats,ganges,india" },
+      { "name": "Fatehpur Sikri", "description": "A red sandstone Mughal capital city, abandoned after a single generation.", "img": "https://source.unsplash.com/featured/600x400/?fatehpur-sikri,mughal,india" },
+      { "name": "Sarnath", "description": "Where the Buddha gave his first sermon, near Varanasi.", "img": "https://source.unsplash.com/featured/600x400/?sarnath,buddha,stupa,india" }
+    ],
+    "food": ["Tunday Kebab", "Awadhi Biryani", "Petha"],
+    "festivals": ["Kumbh Mela", "Dev Deepawali", "Holi in Mathura"]
+  },
+  "ga": {
+    "id": "ga", "name": "Goa", "capital": "Panaji", "region": "West",
+    "language": ["Konkani"],
+    "heroImg": "https://source.unsplash.com/featured/1200x600/?goa,beach,india",
+    "heroColor": "#0277BD",
+    "description": "India's smallest state — Portuguese-era churches, spice-scented lanes, and a coastline of beaches running from Baga to Palolem.",
+    "attractions": [
+      { "name": "Basilica of Bom Jesus", "description": "A UNESCO-listed baroque church in Old Goa holding the relics of St. Francis Xavier.", "img": "https://source.unsplash.com/featured/600x400/?bom-jesus,goa,church,baroque" },
+      { "name": "Fort Aguada", "description": "A 17th-century Portuguese fort overlooking the Arabian Sea.", "img": "https://source.unsplash.com/featured/600x400/?fort-aguada,goa,portuguese" },
+      { "name": "Palolem Beach", "description": "A crescent-shaped beach in South Goa known for calm water and beach huts.", "img": "https://source.unsplash.com/featured/600x400/?palolem,beach,goa,india" },
+      { "name": "Dudhsagar Falls", "description": "A four-tiered waterfall on the Goa–Karnataka border, reached by jeep or train.", "img": "https://source.unsplash.com/featured/600x400/?dudhsagar,waterfall,goa,india" }
+    ],
+    "food": ["Goan Fish Curry", "Bebinca", "Pork Vindaloo"],
+    "festivals": ["Goa Carnival", "Sunburn Festival", "Shigmo"]
+  },
+  "wb": {
+    "id": "wb", "name": "West Bengal", "capital": "Kolkata", "region": "East",
+    "language": ["Bengali"],
+    "heroImg": "https://source.unsplash.com/featured/1200x600/?kolkata,victoria-memorial,india",
+    "heroColor": "#880E4F",
+    "description": "From the colonial grandeur of Kolkata to the mangrove tides of the Sundarbans and the tea slopes of Darjeeling.",
+    "attractions": [
+      { "name": "Victoria Memorial", "description": "A white marble monument and museum in central Kolkata.", "img": "https://source.unsplash.com/featured/600x400/?victoria-memorial,kolkata,india" },
+      { "name": "Darjeeling Hills", "description": "Tea estates and views of Kanchenjunga, reached by the toy train.", "img": "https://source.unsplash.com/featured/600x400/?darjeeling,hills,tea,india" },
+      { "name": "Sundarbans", "description": "The world's largest mangrove forest, home to the Royal Bengal Tiger.", "img": "https://source.unsplash.com/featured/600x400/?sundarbans,mangrove,tiger,india" },
+      { "name": "Howrah Bridge", "description": "An iconic cantilever bridge over the Hooghly River.", "img": "https://source.unsplash.com/featured/600x400/?howrah-bridge,kolkata,india" }
+    ],
+    "food": ["Macher Jhol", "Roshogolla", "Kosha Mangsho"],
+    "festivals": ["Durga Puja", "Poila Boishakh", "Rath Yatra"]
+  },
+  "mh": {
+    "id": "mh", "name": "Maharashtra", "capital": "Mumbai", "region": "West",
+    "language": ["Marathi"],
+    "heroImg": "https://source.unsplash.com/featured/1200x600/?mumbai,india,skyline",
+    "heroColor": "#F57F17",
+    "description": "India's commercial powerhouse, home to Mumbai's skyline, Maratha hill forts, and the rock-cut cave temples of Ajanta and Ellora.",
+    "attractions": [
+      { "name": "Ajanta & Ellora Caves", "description": "Rock-cut Buddhist, Hindu and Jain cave temples dating back over 1,500 years.", "img": "https://source.unsplash.com/featured/600x400/?ajanta,ellora,caves,india" },
+      { "name": "Gateway of India", "description": "A basalt arch monument overlooking the Arabian Sea in Mumbai.", "img": "https://source.unsplash.com/featured/600x400/?gateway-india,mumbai,arch" },
+      { "name": "Shaniwar Wada", "description": "The fortified palace ruins of the Peshwas in Pune.", "img": "https://source.unsplash.com/featured/600x400/?shaniwar-wada,pune,fort,india" },
+      { "name": "Lonavala", "description": "Monsoon hill stations in the Western Ghats.", "img": "https://source.unsplash.com/featured/600x400/?lonavala,western-ghats,monsoon,india" }
+    ],
+    "food": ["Vada Pav", "Puran Poli", "Misal Pav"],
+    "festivals": ["Ganesh Chaturthi", "Gudi Padwa", "Kala Ghoda Arts Festival"]
+  },
+  "pb": {
+    "id": "pb", "name": "Punjab", "capital": "Chandigarh", "region": "North",
+    "language": ["Punjabi"],
+    "heroImg": "https://source.unsplash.com/featured/1200x600/?golden-temple,amritsar,india",
+    "heroColor": "#E65100",
+    "description": "The breadbasket of India — golden mustard fields, the spiritual heart of Sikhism, and a culture built around food, music and hospitality.",
+    "attractions": [
+      { "name": "Golden Temple", "description": "Sikhism's holiest shrine, plated in gold and set in a sacred pool in Amritsar.", "img": "https://source.unsplash.com/featured/600x400/?golden-temple,amritsar,sikh,india" },
+      { "name": "Wagah Border", "description": "The daily flag-lowering ceremony at the India–Pakistan border.", "img": "https://source.unsplash.com/featured/600x400/?wagah,border,ceremony,india" },
+      { "name": "Jallianwala Bagh", "description": "A memorial garden marking the 1919 massacre, beside the Golden Temple.", "img": "https://source.unsplash.com/featured/600x400/?jallianwala,amritsar,memorial,india" }
+    ],
+    "food": ["Sarson da Saag", "Amritsari Kulcha", "Lassi"],
+    "festivals": ["Baisakhi", "Hola Mohalla", "Lohri"]
+  },
+  "ka": {
+    "id": "ka", "name": "Karnataka", "capital": "Bengaluru", "region": "South",
+    "language": ["Kannada"],
+    "heroImg": "https://source.unsplash.com/featured/1200x600/?hampi,india,ruins",
+    "heroColor": "#4E342E",
+    "description": "From the tech towers of Bengaluru to the ruined empire of Hampi and the coffee hills of Coorg.",
+    "attractions": [
+      { "name": "Hampi", "description": "The boulder-strewn ruins of the Vijayanagara Empire's capital.", "img": "https://source.unsplash.com/featured/600x400/?hampi,ruins,india,vijayanagara" },
+      { "name": "Mysore Palace", "description": "An Indo-Saracenic royal palace lit by nearly 100,000 bulbs on festival nights.", "img": "https://source.unsplash.com/featured/600x400/?mysore,palace,india,lights" },
+      { "name": "Coorg", "description": "Misty coffee plantations and waterfalls in the Western Ghats.", "img": "https://source.unsplash.com/featured/600x400/?coorg,coffee,plantation,india" },
+      { "name": "Gol Gumbaz", "description": "A 17th-century mausoleum in Bijapur with one of the world's largest domes.", "img": "https://source.unsplash.com/featured/600x400/?gol-gumbaz,bijapur,dome,india" }
+    ],
+    "food": ["Bisi Bele Bath", "Mysore Pak", "Filter Coffee"],
+    "festivals": ["Mysuru Dasara", "Hampi Utsav", "Karaga"]
+  },
+  "gj": {
+    "id": "gj", "name": "Gujarat", "capital": "Gandhinagar", "region": "West",
+    "language": ["Gujarati"],
+    "heroImg": "https://source.unsplash.com/featured/1200x600/?rann-kutch,salt,india",
+    "heroColor": "#1565C0",
+    "description": "The birthplace of Mahatma Gandhi — the white salt desert of the Rann, lion sanctuaries, and a coastline of historic trading ports.",
+    "attractions": [
+      { "name": "Rann of Kutch", "description": "A vast white salt marsh that hosts the annual Rann Utsav under the full moon.", "img": "https://source.unsplash.com/featured/600x400/?rann,kutch,salt,desert,india" },
+      { "name": "Gir National Park", "description": "The last wild home of the Asiatic lion.", "img": "https://source.unsplash.com/featured/600x400/?asiatic-lion,gir,india,wildlife" },
+      { "name": "Sabarmati Ashram", "description": "Gandhi's residence on the Sabarmati River in Ahmedabad.", "img": "https://source.unsplash.com/featured/600x400/?gandhi,sabarmati,ashram,india" },
+      { "name": "Statue of Unity", "description": "The world's tallest statue, honouring Sardar Vallabhbhai Patel.", "img": "https://source.unsplash.com/featured/600x400/?statue-unity,sardar-patel,gujarat,india" }
+    ],
+    "food": ["Dhokla", "Thepla", "Undhiyu"],
+    "festivals": ["Navratri", "Rann Utsav", "International Kite Festival"]
+  },
+  "hp": {
+    "id": "hp", "name": "Himachal Pradesh", "capital": "Shimla", "region": "North",
+    "language": ["Hindi", "Pahari"],
+    "heroImg": "https://source.unsplash.com/featured/1200x600/?himachal,mountains,himalayas",
+    "heroColor": "#1A237E",
+    "description": "A vertical state of pine-covered ridges, apple orchards and Himalayan passes, anchored by colonial hill towns.",
+    "attractions": [
+      { "name": "Shimla Ridge", "description": "The colonial-era summer capital of British India, lined with Tudor architecture.", "img": "https://source.unsplash.com/featured/600x400/?shimla,colonial,hills,india" },
+      { "name": "Rohtang Pass", "description": "A high mountain pass near Manali on the route to Leh.", "img": "https://source.unsplash.com/featured/600x400/?rohtang,pass,snow,manali,india" },
+      { "name": "Dharamshala", "description": "Home to the Dalai Lama and the Tibetan government-in-exile.", "img": "https://source.unsplash.com/featured/600x400/?dharamshala,tibetan,monastery,india" },
+      { "name": "Spiti Valley", "description": "A high-altitude cold desert valley dotted with Buddhist monasteries.", "img": "https://source.unsplash.com/featured/600x400/?spiti,valley,monastery,himachal" }
+    ],
+    "food": ["Dham", "Siddu", "Chana Madra"],
+    "festivals": ["Kullu Dussehra", "Shimla Summer Festival", "Losar"]
+  },
+  "or": {
+    "id": "or", "name": "Odisha", "capital": "Bhubaneswar", "region": "East",
+    "language": ["Odia"],
+    "heroImg": "https://source.unsplash.com/featured/1200x600/?konark,sun-temple,india",
+    "heroColor": "#BF360C",
+    "description": "A coastal state of ancient temple architecture, classical Odissi dance, and the giant chariots of the Jagannath Rath Yatra.",
+    "attractions": [
+      { "name": "Konark Sun Temple", "description": "A 13th-century temple built as a colossal stone chariot for the sun god.", "img": "https://source.unsplash.com/featured/600x400/?konark,sun-temple,odisha,india" },
+      { "name": "Jagannath Temple, Puri", "description": "One of Hinduism's four holiest dhams, origin of the annual Rath Yatra.", "img": "https://source.unsplash.com/featured/600x400/?puri,jagannath,temple,india" },
+      { "name": "Chilika Lake", "description": "Asia's largest brackish water lagoon, a haven for migratory birds and dolphins.", "img": "https://source.unsplash.com/featured/600x400/?chilika,lake,birds,odisha" }
+    ],
+    "food": ["Dalma", "Chhena Poda", "Pakhala Bhata"],
+    "festivals": ["Rath Yatra", "Konark Dance Festival", "Durga Puja"]
+  },
+  "ap": { "id": "ap", "name": "Andhra Pradesh", "capital": "Amaravati", "region": "South", "language": ["Telugu"], "heroImg": "https://source.unsplash.com/featured/1200x600/?tirupati,temple,india", "heroColor": "#00695C", "description": "A Bay of Bengal coastline known for fiery cuisine, the hill shrine of Tirupati, and historic Buddhist sites.", "attractions": [{ "name": "Tirupati Temple", "description": "One of the world's most visited pilgrimage sites, atop the Tirumala hills.", "img": "https://source.unsplash.com/featured/600x400/?tirupati,temple,india,pilgrimage" }, { "name": "Araku Valley", "description": "A coffee-growing valley in the Eastern Ghats.", "img": "https://source.unsplash.com/featured/600x400/?araku,valley,coffee,india" }], "food": ["Gongura Pachadi", "Pesarattu", "Biryani"], "festivals": ["Ugadi", "Brahmotsavam"] },
+  "tg": { "id": "tg", "name": "Telangana", "capital": "Hyderabad", "region": "South", "language": ["Telugu"], "heroImg": "https://source.unsplash.com/featured/1200x600/?hyderabad,charminar,india", "heroColor": "#6A1B9A", "description": "Home to Hyderabad's Nizam-era monuments, pearl markets, and a cuisine famous for its biryani.", "attractions": [{ "name": "Charminar", "description": "A 16th-century mosque-monument at the heart of old Hyderabad.", "img": "https://source.unsplash.com/featured/600x400/?charminar,hyderabad,india" }, { "name": "Golconda Fort", "description": "A ruined diamond-trading fort famed for its acoustics.", "img": "https://source.unsplash.com/featured/600x400/?golconda,fort,hyderabad,india" }], "food": ["Hyderabadi Biryani", "Haleem", "Double ka Meetha"], "festivals": ["Bonalu", "Bathukamma"] },
+  "mp": { "id": "mp", "name": "Madhya Pradesh", "capital": "Bhopal", "region": "Central", "language": ["Hindi"], "heroImg": "https://source.unsplash.com/featured/1200x600/?khajuraho,temple,india", "heroColor": "#558B2F", "description": "The 'Heart of India' — tiger reserves, erotic temple carvings at Khajuraho, and Buddhist stupas at Sanchi.", "attractions": [{ "name": "Khajuraho Temples", "description": "UNESCO-listed temples famed for their intricate sculpture.", "img": "https://source.unsplash.com/featured/600x400/?khajuraho,temples,india,sculpture" }, { "name": "Kanha National Park", "description": "A core tiger reserve and the inspiration for The Jungle Book.", "img": "https://source.unsplash.com/featured/600x400/?kanha,tiger,india,jungle" }], "food": ["Poha-Jalebi", "Bhutte ka Kees", "Dal Bafla"], "festivals": ["Khajuraho Dance Festival", "Tansen Music Festival"] },
+  "ct": { "id": "ct", "name": "Chhattisgarh", "capital": "Raipur", "region": "Central", "language": ["Hindi", "Chhattisgarhi"], "heroImg": "https://source.unsplash.com/featured/1200x600/?chitrakoot,waterfall,india", "heroColor": "#2E7D32", "description": "A forested tribal heartland of waterfalls and ancient temples, carved out of Madhya Pradesh in 2000.", "attractions": [{ "name": "Chitrakoot Falls", "description": "India's widest waterfall, on the Indravati River.", "img": "https://source.unsplash.com/featured/600x400/?chitrakoot,waterfall,india,river" }], "food": ["Chila", "Faraa", "Bafauri"], "festivals": ["Bastar Dussehra"] },
+  "br": { "id": "br", "name": "Bihar", "capital": "Patna", "region": "East", "language": ["Hindi", "Bhojpuri", "Maithili"], "heroImg": "https://source.unsplash.com/featured/1200x600/?bodh-gaya,buddha,india", "heroColor": "#F57F17", "description": "The cradle of Buddhism and ancient learning, where the Buddha attained enlightenment under the Bodhi Tree.", "attractions": [{ "name": "Bodh Gaya", "description": "The site of the Buddha's enlightenment, home to the Mahabodhi Temple.", "img": "https://source.unsplash.com/featured/600x400/?bodh-gaya,buddha,mahabodhi,india" }, { "name": "Nalanda", "description": "The ruins of one of the world's oldest residential universities.", "img": "https://source.unsplash.com/featured/600x400/?nalanda,ruins,university,india" }], "food": ["Litti Chokha", "Sattu Paratha", "Thekua"], "festivals": ["Chhath Puja", "Sonepur Mela"] },
+  "jh": { "id": "jh", "name": "Jharkhand", "capital": "Ranchi", "region": "East", "language": ["Hindi"], "heroImg": "https://source.unsplash.com/featured/1200x600/?jharkhand,waterfall,india,forest", "heroColor": "#1B5E20", "description": "A mineral-rich plateau state of waterfalls and tribal forest culture, carved from Bihar in 2000.", "attractions": [{ "name": "Hundru Falls", "description": "A 98-metre waterfall on the Subarnarekha River near Ranchi.", "img": "https://source.unsplash.com/featured/600x400/?hundru,falls,jharkhand,india" }], "food": ["Dhuska", "Litti", "Pittha"], "festivals": ["Sarhul", "Sohrai"] },
+  "hr": { "id": "hr", "name": "Haryana", "capital": "Chandigarh", "region": "North", "language": ["Hindi", "Haryanvi"], "heroImg": "https://source.unsplash.com/featured/1200x600/?kurukshetra,india,heritage", "heroColor": "#33691E", "description": "An agricultural state ringing Delhi, said to be the setting of the Mahabharata's Kurukshetra war.", "attractions": [{ "name": "Kurukshetra", "description": "The legendary battlefield of the Mahabharata and site of the Bhagavad Gita's telling.", "img": "https://source.unsplash.com/featured/600x400/?kurukshetra,india,mahabharata" }], "food": ["Bajra Khichdi", "Kachri ki Sabzi", "Singri"], "festivals": ["Surajkund Crafts Mela"] },
+  "as": { "id": "as", "name": "Assam", "capital": "Dispur", "region": "Northeast", "language": ["Assamese"], "heroImg": "https://source.unsplash.com/featured/1200x600/?assam,tea,india", "heroColor": "#1B5E20", "description": "A Brahmaputra River state of tea gardens, one-horned rhinos, and the largest river island in the world.", "attractions": [{ "name": "Kaziranga National Park", "description": "Home to two-thirds of the world's one-horned rhinoceroses.", "img": "https://source.unsplash.com/featured/600x400/?kaziranga,rhino,india,park" }, { "name": "Majuli Island", "description": "The world's largest river island, a centre of Vaishnavite culture.", "img": "https://source.unsplash.com/featured/600x400/?majuli,island,assam,india" }], "food": ["Assam Tea", "Masor Tenga", "Pitha"], "festivals": ["Bihu"] },
+  "sk": { "id": "sk", "name": "Sikkim", "capital": "Gangtok", "region": "Northeast", "language": ["Nepali", "Sikkimese"], "heroImg": "https://source.unsplash.com/featured/1200x600/?sikkim,monastery,himalaya", "heroColor": "#1A237E", "description": "A Himalayan state at the foot of Kanchenjunga, India's first fully organic state.", "attractions": [{ "name": "Kanchenjunga National Park", "description": "A UNESCO World Heritage site surrounding the world's third-highest peak.", "img": "https://source.unsplash.com/featured/600x400/?kanchenjunga,mountain,sikkim,india" }, { "name": "Tsomgo Lake", "description": "A glacial lake at over 3,700 metres, sacred to local Buddhists.", "img": "https://source.unsplash.com/featured/600x400/?tsomgo,lake,sikkim,india" }], "food": ["Momos", "Thukpa", "Gundruk"], "festivals": ["Losar", "Saga Dawa"] },
+  "ml": { "id": "ml", "name": "Meghalaya", "capital": "Shillong", "region": "Northeast", "language": ["Khasi", "Garo"], "heroImg": "https://source.unsplash.com/featured/1200x600/?meghalaya,living-root-bridge,india", "heroColor": "#00695C", "description": "The 'Abode of Clouds' — among the wettest places on Earth, famed for living root bridges woven from rubber tree roots.", "attractions": [{ "name": "Living Root Bridges", "description": "Bridges grown over generations from the roots of rubber fig trees, near Cherrapunji.", "img": "https://source.unsplash.com/featured/600x400/?root-bridge,meghalaya,india" }, { "name": "Cherrapunji", "description": "One of the wettest places on Earth, with dramatic waterfalls and caves.", "img": "https://source.unsplash.com/featured/600x400/?cherrapunji,waterfall,india,clouds" }], "food": ["Jadoh", "Tungrymbai", "Pukhlein"], "festivals": ["Wangala", "Shad Suk Mynsiem"] },
+  "mn": { "id": "mn", "name": "Manipur", "capital": "Imphal", "region": "Northeast", "language": ["Meitei"], "heroImg": "https://source.unsplash.com/featured/1200x600/?manipur,loktak,india", "heroColor": "#004D40", "description": "A valley state ringed by hills, the birthplace of polo and the classical Manipuri dance form.", "attractions": [{ "name": "Loktak Lake", "description": "The largest freshwater lake in Northeast India, famous for its floating phumdi islands.", "img": "https://source.unsplash.com/featured/600x400/?loktak,lake,manipur,india" }], "food": ["Eromba", "Chak-hao Kheer"], "festivals": ["Yaoshang", "Lui-Ngai-Ni"] },
+  "mz": { "id": "mz", "name": "Mizoram", "capital": "Aizawl", "region": "Northeast", "language": ["Mizo"], "heroImg": "https://source.unsplash.com/featured/1200x600/?mizoram,hills,india,green", "heroColor": "#1B5E20", "description": "A mountainous, forested state along the Myanmar border with a strong bamboo-craft and choral music tradition.", "attractions": [{ "name": "Reiek Hills", "description": "A scenic ridge near Aizawl offering Himalayan and Myanmar border views.", "img": "https://source.unsplash.com/featured/600x400/?mizoram,hills,northeast,india" }], "food": ["Bai", "Sawhchiar"], "festivals": ["Chapchar Kut"] },
+  "nl": { "id": "nl", "name": "Nagaland", "capital": "Kohima", "region": "Northeast", "language": ["English", "Naga languages"], "heroImg": "https://source.unsplash.com/featured/1200x600/?nagaland,hornbill,tribal,india", "heroColor": "#BF360C", "description": "A hill state of distinct tribal traditions, known for the colourful Hornbill Festival.", "attractions": [{ "name": "Hornbill Festival, Kisama", "description": "An annual showcase of all of Nagaland's tribal cultures each December.", "img": "https://source.unsplash.com/featured/600x400/?hornbill,festival,nagaland,india,tribal" }, { "name": "Kohima War Cemetery", "description": "A memorial to the WWII Battle of Kohima.", "img": "https://source.unsplash.com/featured/600x400/?kohima,war,cemetery,india" }], "food": ["Smoked Pork with Bamboo Shoot", "Axone"], "festivals": ["Hornbill Festival"] },
+  "tr": { "id": "tr", "name": "Tripura", "capital": "Agartala", "region": "Northeast", "language": ["Bengali", "Kokborok"], "heroImg": "https://source.unsplash.com/featured/1200x600/?tripura,palace,india", "heroColor": "#4A148C", "description": "A small hill state near the Bangladesh border, home to a unique water palace and rock-cut carvings.", "attractions": [{ "name": "Ujjayanta Palace", "description": "The former royal palace of the Tripura kingdom, now a museum.", "img": "https://source.unsplash.com/featured/600x400/?ujjayanta,palace,tripura,india" }, { "name": "Unakoti", "description": "Massive rock-cut carvings of Shiva and other deities dating back centuries.", "img": "https://source.unsplash.com/featured/600x400/?unakoti,carvings,india,shiva" }], "food": ["Mui Borok", "Berma"], "festivals": ["Kharchi Puja"] },
+  "ar": { "id": "ar", "name": "Arunachal Pradesh", "capital": "Itanagar", "region": "Northeast", "language": ["English", "Tribal languages"], "heroImg": "https://source.unsplash.com/featured/1200x600/?tawang,monastery,arunachal,india", "heroColor": "#1A237E", "description": "The 'Land of the Dawn-Lit Mountains' — India's easternmost state, with snow peaks and Buddhist monasteries.", "attractions": [{ "name": "Tawang Monastery", "description": "India's largest Buddhist monastery, perched at over 3,000 metres.", "img": "https://source.unsplash.com/featured/600x400/?tawang,monastery,india,buddhist" }], "food": ["Thukpa", "Apong"], "festivals": ["Losar", "Torgya"] },
+  "ut": { "id": "ut", "name": "Uttarakhand", "capital": "Dehradun", "region": "North", "language": ["Hindi", "Garhwali", "Kumaoni"], "heroImg": "https://source.unsplash.com/featured/1200x600/?rishikesh,ganges,india", "heroColor": "#1565C0", "description": "The 'Land of the Gods' — source of the Ganges and Yamuna, and home to four major Himalayan pilgrimage sites.", "attractions": [{ "name": "Char Dham", "description": "The four sacred shrines of Yamunotri, Gangotri, Kedarnath and Badrinath.", "img": "https://source.unsplash.com/featured/600x400/?kedarnath,badrinath,shrine,india" }, { "name": "Valley of Flowers", "description": "An alpine national park blanketed in wildflowers each monsoon.", "img": "https://source.unsplash.com/featured/600x400/?valley-flowers,uttarakhand,india" }, { "name": "Rishikesh", "description": "The 'Yoga Capital of the World', on the banks of the Ganges.", "img": "https://source.unsplash.com/featured/600x400/?rishikesh,yoga,ganges,india" }], "food": ["Aloo ke Gutke", "Bal Mithai"], "festivals": ["Kumbh Mela Haridwar", "Nanda Devi Raj Jat"] },
+  "jk": { "id": "jk", "name": "Jammu and Kashmir", "capital": "Srinagar / Jammu", "region": "North", "language": ["Kashmiri", "Dogri", "Urdu"], "heroImg": "https://source.unsplash.com/featured/1200x600/?kashmir,dal-lake,houseboat,india", "heroColor": "#0277BD", "description": "The 'Paradise on Earth' — Mughal gardens, houseboats on Dal Lake, and snow-capped Himalayan valleys.", "attractions": [{ "name": "Dal Lake", "description": "Srinagar's iconic lake, lined with houseboats and floating gardens.", "img": "https://source.unsplash.com/featured/600x400/?dal-lake,kashmir,houseboat,india" }, { "name": "Gulmarg", "description": "A meadow and ski resort town beneath the Pir Panjal range.", "img": "https://source.unsplash.com/featured/600x400/?gulmarg,kashmir,snow,ski,india" }, { "name": "Mughal Gardens", "description": "Terraced Mughal-era gardens including Shalimar Bagh and Nishat Bagh.", "img": "https://source.unsplash.com/featured/600x400/?mughal,garden,kashmir,india" }], "food": ["Rogan Josh", "Kahwa", "Wazwan"], "festivals": ["Tulip Festival"] },
+  "ch": { "id": "ch", "name": "Chandigarh", "capital": "Chandigarh", "region": "North", "language": ["Hindi", "Punjabi"], "heroImg": "https://source.unsplash.com/featured/1200x600/?chandigarh,rock-garden,india", "heroColor": "#546E7A", "description": "India's first planned city, designed by Le Corbusier, shared as the capital of Punjab and Haryana.", "attractions": [{ "name": "Rock Garden", "description": "A sculpture garden built entirely from industrial and urban waste.", "img": "https://source.unsplash.com/featured/600x400/?rock-garden,chandigarh,sculpture,india" }, { "name": "Sukhna Lake", "description": "A man-made lake at the foothills of the Shivaliks.", "img": "https://source.unsplash.com/featured/600x400/?sukhna,lake,chandigarh,india" }], "food": ["Chole Bhature", "Punjabi Thali"], "festivals": ["Chandigarh Carnival"] },
+  "dl": { "id": "dl", "name": "Delhi", "capital": "New Delhi", "region": "North", "language": ["Hindi", "Urdu", "Punjabi"], "heroImg": "https://source.unsplash.com/featured/1200x600/?delhi,red-fort,india", "heroColor": "#B71C1C", "description": "India's capital — a layered city of Mughal monuments, colonial avenues and a fast-modernising metropolis.", "attractions": [{ "name": "Red Fort", "description": "The Mughal emperors' fortified palace, a UNESCO World Heritage site.", "img": "https://source.unsplash.com/featured/600x400/?red-fort,delhi,mughal,india" }, { "name": "Qutub Minar", "description": "A 73-metre minaret begun in 1192, the tallest brick minaret in the world.", "img": "https://source.unsplash.com/featured/600x400/?qutub,minar,delhi,india" }, { "name": "Humayun's Tomb", "description": "A Mughal garden tomb that inspired the design of the Taj Mahal.", "img": "https://source.unsplash.com/featured/600x400/?humayun,tomb,delhi,india" }], "food": ["Chaat", "Butter Chicken", "Paranthe Wali Gali"], "festivals": ["Republic Day Parade", "Delhi International Arts Festival"] },
+  "py": { "id": "py", "name": "Puducherry", "capital": "Puducherry", "region": "South", "language": ["Tamil", "French"], "heroImg": "https://source.unsplash.com/featured/1200x600/?pondicherry,french-quarter,india", "heroColor": "#AD1457", "description": "A former French colony on the Coromandel Coast, known for its mustard-and-white seaside promenade.", "attractions": [{ "name": "French Quarter", "description": "Bougainvillea-lined colonial streets along the Promenade Beach.", "img": "https://source.unsplash.com/featured/600x400/?pondicherry,french,colonial,india" }, { "name": "Auroville", "description": "An experimental international township centred on the golden Matrimandir.", "img": "https://source.unsplash.com/featured/600x400/?auroville,matrimandir,india" }], "food": ["French-Tamil fusion", "Filter Coffee"], "festivals": ["Puducherry Beach Festival"] },
+  "ld": { "id": "ld", "name": "Lakshadweep", "capital": "Kavaratti", "region": "South", "language": ["Malayalam"], "heroImg": "https://source.unsplash.com/featured/1200x600/?lakshadweep,coral,lagoon,island", "heroColor": "#006064", "description": "India's smallest Union Territory — a string of coral atolls and lagoons in the Arabian Sea.", "attractions": [{ "name": "Agatti Island", "description": "The gateway island to Lakshadweep, known for its turquoise lagoon.", "img": "https://source.unsplash.com/featured/600x400/?agatti,island,lagoon,india" }], "food": ["Tuna Curry", "Coconut seafood"], "festivals": ["Lakshadweep Festival"] },
+  "an": { "id": "an", "name": "Andaman and Nicobar Islands", "capital": "Port Blair", "region": "South", "language": ["Hindi", "Bengali"], "heroImg": "https://source.unsplash.com/featured/1200x600/?andaman,beach,coral,india", "heroColor": "#00695C", "description": "A remote archipelago in the Bay of Bengal, home to coral reefs, rainforests and colonial-era history.", "attractions": [{ "name": "Cellular Jail", "description": "A colonial-era prison in Port Blair that held India's freedom fighters.", "img": "https://source.unsplash.com/featured/600x400/?cellular-jail,andaman,india" }, { "name": "Radhanagar Beach", "description": "A white-sand beach on Havelock Island, once ranked Asia's best.", "img": "https://source.unsplash.com/featured/600x400/?andaman,beach,havelock,india" }], "food": ["Seafood thalis", "Coconut curries"], "festivals": ["Island Tourism Festival"] },
+  "dn": { "id": "dn", "name": "Dadra and Nagar Haveli", "capital": "Daman", "region": "West", "language": ["Gujarati", "Hindi"], "heroImg": "https://source.unsplash.com/featured/1200x600/?silvassa,tribal,india,forest", "heroColor": "#2E7D32", "description": "A small Union Territory between Gujarat and Maharashtra, merged with Daman and Diu in 2020.", "attractions": [{ "name": "Vasona Lion Safari", "description": "A wildlife park near Silvassa.", "img": "https://source.unsplash.com/featured/600x400/?lion,safari,india,wildlife" }], "food": ["Khichdi", "Tribal cuisine"], "festivals": ["Tarpa Festival"] },
+  "dd": { "id": "dd", "name": "Daman and Diu", "capital": "Daman", "region": "West", "language": ["Gujarati", "Hindi"], "heroImg": "https://source.unsplash.com/featured/1200x600/?diu,fort,india,coast", "heroColor": "#1565C0", "description": "Former Portuguese coastal enclaves, known for forts and beaches.", "attractions": [{ "name": "Diu Fort", "description": "A 16th-century Portuguese sea fort overlooking the Arabian Sea.", "img": "https://source.unsplash.com/featured/600x400/?diu,fort,india,portuguese,sea" }], "food": ["Seafood", "Portuguese-influenced dishes"], "festivals": ["Diu Carnival"] }
+}

@@ -1,0 +1,7 @@
+{
+  "liveServer.settings.ignoreFiles": [
+    "images/**",
+    "videos/**"
+  ],
+  "liveServer.settings.fullReload": false
+}
